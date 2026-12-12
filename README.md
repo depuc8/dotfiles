@@ -24,8 +24,9 @@ cd ~/dotfiles && ./setup.sh
 3. Installs **oh-my-zsh**, **powerlevel10k**, `zsh-autosuggestions`, `zsh-syntax-highlighting`
 4. Symlinks every config into place (existing files are backed up to `~/.dotfiles-backup/<timestamp>/`)
 5. Sets the wallpaper (GNOME) and dark mode
-6. Opens Neovim headless once so its plugins install themselves
-7. Sets up GitHub SSH if needed (generates a key and shows you the public key to paste), then clones all my repos into `~/Projects` via `scripts/clone_projects.sh`
+6. Swaps **Caps Lock and Escape** (GNOME `xkb-options` = `caps:swapescape`)
+7. Opens Neovim headless once so its plugins install themselves
+8. Sets up GitHub SSH if needed (generates a key and shows you the public key to paste), then clones all my repos into `~/Projects` via `scripts/clone_projects.sh`
 
 Don't want the projects? `SKIP_PROJECTS=1 ./setup.sh`
 

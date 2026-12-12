@@ -86,6 +86,21 @@ else
   warn "No GNOME session detected - set $CONFIG/background as your wallpaper manually."
 fi
 
+# ---------------------------------------------------------------- keyboard
+say "Swapping Caps Lock and Escape"
+if command -v gsettings >/dev/null && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+  cur="$(gsettings get org.gnome.desktop.input-sources xkb-options)"
+  if [[ "$cur" == *caps:swapescape* ]]; then
+    echo "   already set"
+  elif [[ "$cur" == "@as []" || "$cur" == "[]" ]]; then
+    gsettings set org.gnome.desktop.input-sources xkb-options "['caps:swapescape']"
+  else
+    gsettings set org.gnome.desktop.input-sources xkb-options "${cur%]}, 'caps:swapescape']"
+  fi
+else
+  warn "No GNOME session - on other setups run: setxkbmap -option caps:swapescape"
+fi
+
 # ---------------------------------------------------------------- neovim plugins
 say "Installing neovim plugins"
 nvim --headless +'lua vim.wait(60000, function() return false end)' +qa >/dev/null 2>&1 || true
